@@ -1,0 +1,15 @@
+// Fotografie placeholder elegantă (gradient cald + ornament). Se înlocuiește cu <img> când vin pozele reale.
+export function Photo({ tone, caption, className = "", large = false }: { tone: string; caption: string; className?: string; large?: boolean }) {
+  return (
+    <div className={`photo-${tone} relative flex items-end overflow-hidden ${className}`} role="img" aria-label={`Fotografie placeholder: ${caption}`}>
+      <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute left-1/2 top-1/2 w-1/3 max-w-40 -translate-x-1/2 -translate-y-1/2 opacity-30">
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#fff" strokeWidth="1" />
+        <circle cx="100" cy="100" r="58" fill="none" stroke="#fff" strokeWidth="0.6" />
+        <path d="M100 52 L108 92 L148 100 L108 108 L100 148 L92 108 L52 100 L92 92 Z" fill="none" stroke="#fff" strokeWidth="1" />
+      </svg>
+      <span className={`relative m-3 rounded-full bg-ink/70 px-3 py-1 text-white ${large ? "text-sm" : "text-xs"}`}>
+        {caption} · foto [de completat]
+      </span>
+    </div>
+  );
+}
