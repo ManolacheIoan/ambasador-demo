@@ -1,4 +1,5 @@
 import { Camera } from "lucide-react";
+import { preload } from "react-dom";
 import { TBD, type Img } from "@/content/site";
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -7,12 +8,14 @@ export const asset = (p: string) => `${base}${p}`;
 /** Imagine responsive WebP (640/1280/1920) cu lazy loading. */
 export function Picture({ img, sizes, eager = false, className = "", label = true }: { img: Img; sizes: string; eager?: boolean; className?: string; label?: boolean }) {
   const src = (w: number) => asset(`/images/${img.name}-${w}.webp`);
+  // Imaginea principală (LCP) e cerută din <head>, înaintea CSS-ului și a scripturilor.
+  if (eager) preload(src(1280), { as: "image", fetchPriority: "high", imageSrcSet: `${src(640)} 640w, ${src(960)} 960w, ${src(1280)} 1280w, ${src(1920)} 1920w`, imageSizes: sizes });
   return (
     <span className={`relative block overflow-hidden bg-plum ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src(1280)}
-        srcSet={`${src(640)} 640w, ${src(1280)} 1280w, ${src(1920)} 1920w`}
+        srcSet={`${src(640)} 640w, ${src(960)} 960w, ${src(1280)} 1280w, ${src(1920)} 1920w`}
         sizes={sizes}
         alt={img.alt}
         loading={eager ? "eager" : "lazy"}
