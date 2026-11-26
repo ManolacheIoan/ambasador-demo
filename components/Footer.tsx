@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, Clock, MapPin, Phone } from "lucide-react";
 import { site, tel, whatsapp } from "@/content/site";
-import { T } from "./ui";
+import { asset, T } from "./ui";
 
 export function Footer() {
   const social = site.social.filter((s) => s.url);
@@ -16,8 +16,8 @@ export function Footer() {
         <nav aria-label="Subsol">
           <h2 className="font-sans text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-gold-light">Pagina</h2>
           <ul className="mt-4 space-y-1">
-            {site.nav.map((n) => <li key={n.href}><Link href={n.href} className="inline-block py-1 transition hover:text-white">{n.label}</Link></li>)}
-            <li><Link href="/#oferta" className="inline-block py-1 transition hover:text-white">Cere ofertă</Link></li>
+            {site.nav.map((n) => <li key={n.href}><a href={asset(n.href)} className="inline-block py-1 transition hover:text-white">{n.label}</a></li>)}
+            <li><a href={asset("/#oferta")} className="inline-block py-1 transition hover:text-white">Cere ofertă</a></li>
           </ul>
         </nav>
         <div>

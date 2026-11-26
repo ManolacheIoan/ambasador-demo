@@ -42,7 +42,7 @@ export function Gallery({ items, instagram }: { items: readonly Img[]; instagram
               <span className="text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-wine">Galeria completă</span>
               <span>
                 <span className="block font-serif text-3xl leading-tight">Mai multe pe Instagram</span>
-                <span className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted">{instagram.note} <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+                <span className="mt-2 inline-flex flex-wrap items-center gap-1.5 break-all text-sm text-muted md:text-xs lg:text-sm">{instagram.note} <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
               </span>
             </a>
           </li>

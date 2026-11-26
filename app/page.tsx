@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowRight, CalendarCheck, Check, Clock, MapPin, MessageCircle, Navigation, Phone, Star, Wine } from "lucide-react";
 import { Gallery } from "@/components/Gallery";
 import { QuoteForm } from "@/components/QuoteForm";
@@ -31,7 +30,7 @@ export default function Home() {
             <p className="mt-6 max-w-md text-[1.08rem] leading-relaxed text-white/85 md:text-lg">{site.hero.lead}</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href={tel} className={btnGold}><Phone aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />Sună acum</a>
-              <Link href="/#date-libere" className={btnGhost}><CalendarCheck aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />Verifică data liberă</Link>
+              <a href="#date-libere" className={btnGhost}><CalendarCheck aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />Verifică data liberă</a>
             </div>
             <a href={site.google.reviewsUrl} target="_blank" rel="noopener" className="mt-9 inline-flex items-center gap-3 text-sm text-white/85 transition hover:text-white">
               <span className="flex gap-0.5 text-gold-light" aria-hidden="true">{[0, 1, 2, 3, 4].map((i) => <Star key={i} className="h-4 w-4 fill-current" strokeWidth={0} />)}</span>
@@ -93,12 +92,12 @@ export default function Home() {
         <div className={container}>
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <Heading id="ev-t" kicker="Ce sărbătorim împreună" title="Evenimente" lead="Fiecare eveniment are ritmul lui. Noi ne ocupăm de sală, meniu și servire." />
-            <Link href="/#oferta" data-reveal className={`${btnLine} self-start md:self-auto`}>Cere o ofertă<ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+            <a href="#oferta" data-reveal className={`${btnLine} self-start md:self-auto`}>Cere o ofertă<ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
           </div>
           <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {site.events.map((e, i) => (
               <li key={e.title} data-reveal style={delay(i)}>
-                <Link href="/#oferta" className="group block h-full overflow-hidden bg-ivory shadow-[0_1px_0_rgba(42,20,25,0.06)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_50px_-30px_rgba(42,20,25,0.45)]">
+                <a href="#oferta" className="group block h-full overflow-hidden bg-ivory shadow-[0_1px_0_rgba(42,20,25,0.06)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_50px_-30px_rgba(42,20,25,0.45)]">
                   <Picture img={images[e.image]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[4/5] [&>img]:group-hover:scale-[1.06]" />
                   <div className="p-6">
                     <span className="font-serif text-sm italic text-wine">0{i + 1}</span>
@@ -109,7 +108,7 @@ export default function Home() {
                       <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
                   </div>
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
@@ -149,7 +148,7 @@ export default function Home() {
                 <ul className={`mt-6 flex-1 space-y-3 border-t pt-6 text-[0.94rem] ${m.featured ? "border-line" : "border-white/15"}`}>
                   {m.courses.map((c) => <li key={c}><T>{c}</T></li>)}
                 </ul>
-                <Link href="/#oferta" className={`mt-8 ${m.featured ? btnInk : btnGhost}`}>Cere meniul {m.name}</Link>
+                <a href="#oferta" className={`mt-8 ${m.featured ? btnInk : btnGhost}`}>Cere meniul {m.name}</a>
               </article>
             ))}
           </div>
@@ -205,7 +204,7 @@ export default function Home() {
           </ul>
           <div className="mt-8 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-xl text-sm text-muted"><T>{site.availabilityNote}</T></p>
-            <Link href="/#oferta" className={btnInk}>Rezervă data voastră<ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></Link>
+            <a href="#oferta" className={btnInk}>Rezervă data voastră<ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" /></a>
           </div>
         </div>
       </section>
