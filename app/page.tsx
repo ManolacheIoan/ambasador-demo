@@ -65,7 +65,7 @@ export default function Home() {
 
       <header className="sticky top-0 z-40 border-b border-line/80 bg-ivory/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-2.5">
-          <a href="#" className="leading-none" aria-label={`${site.name} — începutul paginii`}>
+          <a href="#" className="leading-none">
             <span className="block font-serif text-[1.9rem] font-semibold italic text-gold-dark">Ambasador</span>
             <span className="block text-[0.6rem] uppercase tracking-[0.32em] text-muted">{site.tagline}</span>
           </a>
@@ -172,7 +172,7 @@ export default function Home() {
             <ul className="grid gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
               {site.events.map((e, i) => (
                 <li key={e.title} className="group flex flex-col bg-ivory p-7 transition hover:bg-white">
-                  <span className="font-serif text-5xl italic text-gold/70">0{i + 1}</span>
+                  <span className="font-serif text-5xl italic text-gold-dark/80">0{i + 1}</span>
                   <h3 className="mt-4 text-3xl">{e.title}</h3>
                   <p className="mt-2 flex-1 leading-relaxed text-muted">{e.text}</p>
                   <a href="#oferta" className="mt-6 inline-flex items-center gap-2 py-1 text-sm font-medium text-gold-dark">
