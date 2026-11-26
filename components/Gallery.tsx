@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Photo } from "./Photo";
 
-type Item = { caption: string; tone: string };
+type Item = { caption: string; tone: string; src?: string };
 
 export function Gallery({ items }: { items: readonly Item[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -30,7 +30,7 @@ export function Gallery({ items }: { items: readonly Item[] }) {
               onClick={(e) => { opener.current = e.currentTarget; setOpen(i); }}
             >
               <span className="sr-only">Mărește fotografia: </span>
-              <Photo decorative tone={it.tone} caption={it.caption} className={`h-full w-full transition duration-500 hover:scale-[1.03] ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} />
+              <Photo decorative src={it.src} tone={it.tone} caption={it.caption} className={`h-full w-full transition duration-500 hover:scale-[1.03] ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} />
             </button>
           </li>
         ))}
@@ -46,7 +46,7 @@ export function Gallery({ items }: { items: readonly Item[] }) {
       >
         {open !== null && (
           <div className="relative">
-            <Photo tone={items[open].tone} caption={items[open].caption} className="aspect-[3/2] w-full" large />
+            <Photo src={items[open].src} tone={items[open].tone} caption={items[open].caption} className="mx-auto aspect-[4/3] max-h-[75vh] w-auto max-w-full" large />
             <p className="mt-3 text-center text-sm text-white" aria-live="polite">{open + 1} / {items.length} — {items[open].caption}</p>
             <div className="mt-3 flex justify-center gap-3">
               {[["‹ Anterioara", -1], ["Următoarea ›", 1]].map(([label, d]) => (

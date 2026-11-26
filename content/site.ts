@@ -9,6 +9,7 @@ export type Availability = "Liber" | "Puține locuri" | "Ocupat";
 
 export const site = {
   name: "Restaurant Ambasador",
+  tagline: "Restaurant & Cramă",
   altName: "Ballroom Ambasador",
   demoBanner: "Demo realizat de Manotek — propunere pentru Restaurant Ambasador",
   // Domeniul final (pentru link canonic și schema.org). Până la lansare rămâne adresa demo.
@@ -49,14 +50,14 @@ export const site = {
   formspreeId: "",
 
   hero: {
-    eyebrow: "Restaurant & sală de evenimente · Tecuci",
+    eyebrow: "Restaurant & Cramă · Ballroom · Tecuci",
     title: "Nunți, botezuri și evenimente în Tecuci",
     lead: "Un loc elegant pentru momentele importante ale familiei voastre — de la primul dans până la ultimul toast.",
   },
 
   hall: {
     title: "Sala",
-    intro: "Ballroom Ambasador este gândită pentru evenimente de familie și petreceri cu mulți invitați.",
+    intro: "Ballroom Ambasador este o sală luminoasă, cu coloane albe, draperii grele și candelabre de cristal — gândită pentru nunți și petreceri cu mulți invitați.",
     facts: [
       { label: "Capacitate", value: `${TBD} invitați` },
       { label: "Suprafață", value: TBD },
@@ -71,12 +72,12 @@ export const site = {
       `Acces persoane cu dizabilități — ${TBD}`,
     ],
     gallery: [
-      { caption: "Sala pregătită pentru nuntă", tone: "a" },
+      { caption: "Primul dans în Ballroom Ambasador", tone: "a", src: "/img/sala-nunta.jpg" },
       { caption: "Masa mirilor", tone: "b" },
       { caption: "Ringul de dans", tone: "c" },
       { caption: "Decor floral", tone: "d" },
       { caption: "Aranjarea meselor", tone: "b" },
-      { caption: "Intrarea în restaurant", tone: "a" },
+      { caption: "Restaurantul, văzut din stradă", tone: "a", src: "/img/fatada.jpg" },
     ],
   },
 

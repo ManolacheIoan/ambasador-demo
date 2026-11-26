@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #faf6ef;
+  --color-cream: #f7f1ea;
   --color-ivory: #fffdf9;
-  --color-ink: #1f1a14;
-  --color-muted: #5c5246;
-  --color-gold: #b08a3e;
-  --color-gold-dark: #7a5d22; /* contrast AA pe crem */
-  --color-line: #e7dccb;
+  --color-ink: #2a1419; /* prune închis, ca draperiile sălii */
+  --color-muted: #5e4c4f;
+  --color-gold: #b8924a; /* auriul candelabrelor */
+  --color-gold-dark: #8e1b2a; /* vișiniul din logo, contrast AA pe crem */
+  --color-line: #eadfd6;
   --font-serif: var(--font-serif-latin), var(--font-serif-ext), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-sans-latin), var(--font-sans-ext), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -22,4 +22,4 @@ h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 500; lett
 .photo-b { background: radial-gradient(110% 90% at 80% 20%, #fbf1df 0%, #d8bc8a 40%, #6e5332 100%); }
 .photo-c { background: radial-gradient(120% 100% at 50% 0%, #fff4dc 0%, #b99357 50%, #3d2c18 100%); }
 .photo-d { background: radial-gradient(100% 100% at 30% 80%, #f6e9d2 0%, #cfa978 45%, #6b4a2b 100%); }
-.photo-hero { background: radial-gradient(80% 70% at 70% 20%, #e9cf9a33 0%, transparent 60%), radial-gradient(120% 120% at 20% 100%, #4a3720 0%, #1f1a14 70%); }
+.photo-hero { background: radial-gradient(70% 60% at 75% 15%, #e9cf9a2e 0%, transparent 60%), radial-gradient(120% 120% at 15% 100%, #5a1f2c 0%, #2a1419 70%); }

@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     root: __dirname,
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
   },
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   ...(basePath ? { basePath } : {}),
 };
 

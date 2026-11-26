@@ -51,8 +51,8 @@ export default function Home() {
       <header className="sticky top-0 z-40 border-b border-line bg-ivory/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <a href="#" className="leading-none">
-            <span className="block font-serif text-2xl">Ambasador</span>
-            <span className="block text-[0.65rem] uppercase tracking-[0.3em] text-muted">Restaurant · Ballroom</span>
+            <span className="block font-serif text-3xl italic font-semibold text-gold-dark">Ambasador</span>
+            <span className="block text-[0.65rem] uppercase tracking-[0.3em] text-muted">{site.tagline}</span>
           </a>
           <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex gap-6 text-sm">
@@ -66,7 +66,7 @@ export default function Home() {
       <main id="continut">
         {/* HERO */}
         <section className="photo-hero relative overflow-hidden text-white">
-          <div className="mx-auto grid min-h-[86svh] max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[1.1fr_0.9fr]">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 md:min-h-[80svh] md:py-20 md:grid-cols-[1.1fr_0.9fr]">
             <div>
               <Eyebrow light>{site.hero.eyebrow}</Eyebrow>
               <h1 className="text-5xl leading-[1.05] md:text-7xl">{site.hero.title}</h1>
@@ -80,13 +80,13 @@ export default function Home() {
                 <span><strong className="text-white">{site.google.rating}</strong> pe Google · {site.google.reviewsLabel}</span>
               </a>
             </div>
-            <Photo tone="c" caption="Sala la o nuntă" className="hidden aspect-[4/5] rounded-t-full border border-white/20 md:flex" />
+            <Photo eager tone="c" src="/img/fatada.jpg" caption="Restaurant Ambasador, Tecuci" className="aspect-square rounded-t-full border-4 border-[#c9a45c]/40 shadow-2xl shadow-black/40" />
           </div>
         </section>
 
         {/* SALA */}
         <Section id="sala" eyebrow="Ballroom Ambasador" title={site.hall.title} className="bg-ivory">
-          <div className="mb-12 grid gap-10 md:grid-cols-2">
+          <div className="mb-12 grid gap-10 md:grid-cols-[1.1fr_0.9fr]">
             <div>
               <p className="text-lg text-muted">{site.hall.intro}</p>
               <dl className="mt-8 grid grid-cols-3 border-y border-line py-6">
@@ -116,7 +116,7 @@ export default function Home() {
           <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {site.events.map((e, i) => (
               <li key={e.title} className="group bg-ivory">
-                <Photo tone={["a", "b", "d", "c"][i]} caption={e.title} className="aspect-[4/3]" />
+                <Photo tone={["a", "b", "d", "c"][i]} src={i === 0 ? "/img/sala-nunta.jpg" : undefined} caption={e.title} className="aspect-[4/3]" />
                 <div className="p-6">
                   <h3 className="text-2xl">{e.title}</h3>
                   <p className="mt-2 text-muted">{e.text}</p>
