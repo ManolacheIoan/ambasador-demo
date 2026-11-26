@@ -1,11 +1,11 @@
 "use client";
 
+import { ArrowUpRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { Photo } from "./Photo";
+import type { Img } from "@/content/site";
+import { asset, Picture, PhotoPlaceholder } from "./ui";
 
-type Item = { src: string; alt: string; caption: string };
-
-export function Gallery({ items, instagram }: { items: readonly Item[]; instagram: { url: string; note: string } }) {
+export function Gallery({ items, instagram }: { items: readonly Img[]; instagram?: { url: string; note: string } }) {
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -18,50 +18,62 @@ export function Gallery({ items, instagram }: { items: readonly Item[]; instagra
   }, [open]);
 
   const step = (dir: number) => setOpen((i) => (i === null ? i : (i + dir + items.length) % items.length));
+  // Mozaic: prima imagine mare, restul în grilă.
+  const span = ["md:col-span-2 md:row-span-2", "", "md:row-span-2", "", "", "col-span-2 md:col-span-1"];
 
   return (
     <>
-      <ul className="grid gap-3 md:grid-cols-[1.6fr_1fr] md:grid-rows-2">
+      <ul className="grid auto-rows-[11rem] grid-cols-2 gap-2.5 md:auto-rows-[14rem] md:grid-cols-4 md:gap-3">
         {items.map((it, i) => (
-          <li key={it.src} className={i === 0 ? "md:row-span-2" : ""}>
-            <button
-              type="button"
-              className="group relative block aspect-[4/3] h-full w-full overflow-hidden md:aspect-auto"
-              onClick={(e) => { opener.current = e.currentTarget; setOpen(i); }}
-            >
-              <span className="sr-only">Mărește fotografia: </span>
-              <Photo src={it.src} alt="" className="transition duration-700 group-hover:scale-105" />
-              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-4 pt-12 text-left text-sm text-white">{it.caption}</span>
+          <li key={it.name} data-reveal style={{ "--d": `${(i % 4) * 70}ms` } as React.CSSProperties} className={`${span[i] ?? ""} ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
+            <button type="button" className="group relative block h-full w-full overflow-hidden text-left" onClick={(e) => { opener.current = e.currentTarget; setOpen(i); }}>
+              <span className="sr-only">Mărește fotografia: {it.alt}</span>
+              <Picture img={{ ...it, alt: "" }} sizes="(min-width: 768px) 50vw, 100vw" className="h-full w-full [&>img]:group-hover:scale-[1.05]" />
+              <span aria-hidden="true" className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/15" />
             </button>
           </li>
         ))}
-        <li>
-          <a href={instagram.url} target="_blank" rel="noopener" className="flex h-full min-h-44 flex-col justify-between bg-ink p-6 text-white transition hover:bg-gold-dark">
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e6cf9f]">Galeria completă</span>
-            <span>
-              <span className="block font-serif text-3xl">Mai multe pe Instagram</span>
-              <span className="mt-1 block text-sm text-white/80">{instagram.note} →</span>
-            </span>
-          </a>
+        <li data-reveal className="col-span-2 md:col-span-1">
+          <PhotoPlaceholder title="Sala Ambasador" className="h-full w-full" />
         </li>
+        {instagram && (
+          <li data-reveal className="col-span-2 md:col-span-1">
+            <a href={instagram.url} target="_blank" rel="noopener" className="group flex h-full flex-col justify-between border border-line bg-cream p-6 transition-colors duration-300 hover:border-wine hover:bg-white">
+              <span className="text-[0.68rem] font-semibold uppercase tracking-[0.25em] text-wine">Galeria completă</span>
+              <span>
+                <span className="block font-serif text-3xl leading-tight">Mai multe pe Instagram</span>
+                <span className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted">{instagram.note} <ArrowUpRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+              </span>
+            </a>
+          </li>
+        )}
       </ul>
 
       <dialog
         ref={dialog}
         aria-label="Galerie foto"
-        className="m-auto max-w-[92vw] bg-transparent p-0 backdrop:bg-ink/95"
+        className="m-auto max-h-none max-w-[94vw] bg-transparent p-0 backdrop:bg-ink/95 backdrop:backdrop-blur-sm"
         onClose={() => { setOpen(null); opener.current?.focus(); }}
         onKeyDown={(e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); }}
         onClick={(e) => { if (e.target === e.currentTarget) setOpen(null); }}
       >
         {open !== null && (
-          <figure>
-            <Photo src={items[open].src} alt={items[open].alt} className="mx-auto max-h-[78vh] !w-auto max-w-full" />
-            <figcaption className="mt-3 text-center text-sm text-white" aria-live="polite">{open + 1} / {items.length} — {items[open].caption}</figcaption>
-            <div className="mt-3 flex justify-center gap-3">
-              <button type="button" onClick={() => step(-1)} className="rounded-full border border-white/50 px-4 py-2 text-sm text-white hover:bg-white/10">‹ Anterioara</button>
-              <button type="button" onClick={() => step(1)} className="rounded-full border border-white/50 px-4 py-2 text-sm text-white hover:bg-white/10">Următoarea ›</button>
-              <button type="button" onClick={() => setOpen(null)} className="rounded-full bg-white px-4 py-2 text-sm text-ink" autoFocus>Închide</button>
+          <figure className="flex flex-col items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={asset(`/images/${items[open].name}-1280.webp`)}
+              srcSet={`${asset(`/images/${items[open].name}-1280.webp`)} 1280w, ${asset(`/images/${items[open].name}-1920.webp`)} 1920w`}
+              sizes="94vw"
+              alt={items[open].alt}
+              className="max-h-[76vh] w-auto max-w-full object-contain"
+            />
+            <figcaption className="mt-4 text-center text-sm text-white/85" aria-live="polite">
+              {open + 1} / {items.length} · {items[open].alt}{items[open].illustrative ? " · foto ilustrativă" : ""}
+            </figcaption>
+            <div className="mt-4 flex gap-2.5">
+              <button type="button" onClick={() => step(-1)} aria-label="Fotografia anterioară" className="grid h-11 w-11 place-items-center rounded-full border border-white/40 text-white transition hover:bg-white/10"><ChevronLeft aria-hidden="true" className="h-5 w-5" /></button>
+              <button type="button" onClick={() => step(1)} aria-label="Fotografia următoare" className="grid h-11 w-11 place-items-center rounded-full border border-white/40 text-white transition hover:bg-white/10"><ChevronRight aria-hidden="true" className="h-5 w-5" /></button>
+              <button type="button" onClick={() => setOpen(null)} autoFocus className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-ink"><X aria-hidden="true" className="h-4 w-4" />Închide</button>
             </div>
           </figure>
         )}
