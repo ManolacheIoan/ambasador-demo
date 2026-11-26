@@ -311,7 +311,7 @@ export default function Home() {
                   <div className="py-5">
                     <dt className="text-[0.68rem] uppercase tracking-[0.2em] text-muted">Urmăriți-ne</dt>
                     <dd className="mt-2 flex flex-wrap gap-2.5">
-                      {Object.values(site.social).map((s) => (
+                      {Object.values(site.social).filter((s) => s.url).map((s) => (
                         <a key={s.label} href={s.url} target="_blank" rel="noopener" className="rounded-full border border-ink/70 px-4 py-2 text-sm transition hover:bg-ink hover:text-white">{s.label} · {s.note}</a>
                       ))}
                     </dd>

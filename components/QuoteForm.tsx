@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { site } from "@/content/site";
 
-type Status = { kind: "idle" | "sending" | "sent" | "error"; msg?: string };
+type Status = { kind: "idle" | "sending" | "sent" | "error"; msg?: string; link?: string };
 
 const field = "mt-1 w-full rounded-sm border border-line bg-ivory px-3 py-3 text-ink placeholder:text-muted/70 focus:border-gold-dark";
 const label = "block text-sm font-medium text-ink";
@@ -30,8 +30,9 @@ export function QuoteForm() {
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
 
     if (!site.formspreeId) {
-      window.open(whatsappLink(data), "_blank", "noopener");
-      setStatus({ kind: "sent", msg: "Am deschis WhatsApp cu cererea completată — apăsați „Trimite” acolo." });
+      const link = whatsappLink(data);
+      window.open(link, "_blank", "noopener");
+      setStatus({ kind: "sent", msg: "Am deschis WhatsApp cu cererea completată — apăsați „Trimite” acolo.", link });
       return;
     }
     setStatus({ kind: "sending" });
@@ -45,7 +46,7 @@ export function QuoteForm() {
       form.reset();
       setStatus({ kind: "sent", msg: "Mulțumim! Cererea a fost trimisă. Vă contactăm în curând." });
     } catch {
-      setStatus({ kind: "error", msg: "Cererea nu a putut fi trimisă. Încercați pe WhatsApp sau sunați-ne." });
+      setStatus({ kind: "error", msg: "Cererea nu a putut fi trimisă. Încercați pe WhatsApp sau sunați-ne.", link: whatsappLink(Object.fromEntries(new FormData(form)) as Record<string, string>) });
     }
   }
 
@@ -57,7 +58,7 @@ export function QuoteForm() {
       </div>
       <div>
         <label htmlFor="telefon" className={label}>Telefon *</label>
-        <input id="telefon" name="telefon" type="tel" required autoComplete="tel" inputMode="tel" pattern="[0-9+ ().-]{9,}" className={field} />
+        <input id="telefon" name="telefon" type="tel" required autoComplete="tel" inputMode="tel" pattern="[\d\s+\(\)\.\-]{9,}" title="Număr de telefon, minim 9 cifre" className={field} />
       </div>
       <div>
         <label htmlFor="tip" className={label}>Tip eveniment *</label>
@@ -84,7 +85,10 @@ export function QuoteForm() {
         </button>
         <p className="text-sm text-muted">Sau sunați: <a className="font-medium text-gold-dark underline" href={`tel:${site.phone.tel}`}>{site.phone.display}</a></p>
       </div>
-      <p role="status" className={`sm:col-span-2 text-sm ${status.kind === "error" ? "text-red-800" : "text-ink"}`}>{status.msg}</p>
+      <p role="status" className={`sm:col-span-2 text-sm ${status.kind === "error" ? "text-red-800" : "text-ink"}`}>
+        {status.msg}
+        {status.link && <> <a href={status.link} target="_blank" rel="noopener" className="font-medium text-gold-dark underline">Nu s-a deschis? Apăsați aici.</a></>}
+      </p>
     </form>
   );
 }

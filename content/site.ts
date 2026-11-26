@@ -34,7 +34,8 @@ export const site = {
     directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Str.+1+Decembrie+1918+nr.+134,+Tecuci",
   },
   social: {
-    facebook: { url: "https://www.facebook.com/search/top?q=Restaurant%20Ambasador%20Tecuci", label: "Facebook", note: "3.700+ urmăritori" },
+    // url gol = butonul nu se afișează. Puneți aici adresa exactă a paginii (ex. https://www.facebook.com/numepagina).
+    facebook: { url: "", label: "Facebook", note: "3.700+ urmăritori" },
     instagram: { url: "https://www.instagram.com/restaurant_ambasador/", label: "Instagram", note: "@restaurant_ambasador" },
   },
 
