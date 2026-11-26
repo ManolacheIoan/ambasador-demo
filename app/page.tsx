@@ -98,7 +98,7 @@ export default function Home() {
             {site.events.map((e, i) => (
               <li key={e.title} data-reveal style={delay(i)}>
                 <a href="#oferta" className="group block h-full overflow-hidden bg-ivory shadow-[0_1px_0_rgba(42,20,25,0.06)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_30px_50px_-30px_rgba(42,20,25,0.45)]">
-                  <Picture img={images[e.image]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[4/5] [&>img]:group-hover:scale-[1.06]" />
+                  <Picture img={images[e.image]} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" className="aspect-[4/3] sm:aspect-[4/5] [&>img]:group-hover:scale-[1.06]" />
                   <div className="p-6">
                     <span className="font-serif text-sm italic text-wine">0{i + 1}</span>
                     <h3 className="mt-1 text-[2rem] leading-tight">{e.title}</h3>
