@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Photo } from "./Photo";
 
-type Item = { caption: string; tone: string; src?: string };
+type Item = { src: string; alt: string; caption: string };
 
-export function Gallery({ items }: { items: readonly Item[] }) {
+export function Gallery({ items, instagram }: { items: readonly Item[]; instagram: { url: string; note: string } }) {
   const [open, setOpen] = useState<number | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -21,40 +21,49 @@ export function Gallery({ items }: { items: readonly Item[] }) {
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      <ul className="grid gap-3 md:grid-cols-[1.6fr_1fr] md:grid-rows-2">
         {items.map((it, i) => (
-          <li key={i} className={i === 0 ? "col-span-2 row-span-2" : ""}>
+          <li key={it.src} className={i === 0 ? "md:row-span-2" : ""}>
             <button
               type="button"
-              className="block h-full w-full overflow-hidden rounded-sm text-left"
+              className="group relative block aspect-[4/3] h-full w-full overflow-hidden md:aspect-auto"
               onClick={(e) => { opener.current = e.currentTarget; setOpen(i); }}
             >
               <span className="sr-only">Mărește fotografia: </span>
-              <Photo decorative src={it.src} tone={it.tone} caption={it.caption} className={`h-full w-full transition duration-500 hover:scale-[1.03] ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} />
+              <Photo src={it.src} alt="" className="transition duration-700 group-hover:scale-105" />
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent p-4 pt-12 text-left text-sm text-white">{it.caption}</span>
             </button>
           </li>
         ))}
+        <li>
+          <a href={instagram.url} target="_blank" rel="noopener" className="flex h-full min-h-44 flex-col justify-between bg-ink p-6 text-white transition hover:bg-gold-dark">
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#e6cf9f]">Galeria completă</span>
+            <span>
+              <span className="block font-serif text-3xl">Mai multe pe Instagram</span>
+              <span className="mt-1 block text-sm text-white/80">{instagram.note} →</span>
+            </span>
+          </a>
+        </li>
       </ul>
 
       <dialog
         ref={dialog}
         aria-label="Galerie foto"
-        className="m-auto w-[min(92vw,1000px)] bg-transparent p-0 backdrop:bg-ink/90"
+        className="m-auto max-w-[92vw] bg-transparent p-0 backdrop:bg-ink/95"
         onClose={() => { setOpen(null); opener.current?.focus(); }}
         onKeyDown={(e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); }}
         onClick={(e) => { if (e.target === e.currentTarget) setOpen(null); }}
       >
         {open !== null && (
-          <div className="relative">
-            <Photo src={items[open].src} tone={items[open].tone} caption={items[open].caption} className="mx-auto aspect-[4/3] max-h-[75vh] w-auto max-w-full" large />
-            <p className="mt-3 text-center text-sm text-white" aria-live="polite">{open + 1} / {items.length} — {items[open].caption}</p>
+          <figure>
+            <Photo src={items[open].src} alt={items[open].alt} className="mx-auto max-h-[78vh] !w-auto max-w-full" />
+            <figcaption className="mt-3 text-center text-sm text-white" aria-live="polite">{open + 1} / {items.length} — {items[open].caption}</figcaption>
             <div className="mt-3 flex justify-center gap-3">
-              {[["‹ Anterioara", -1], ["Următoarea ›", 1]].map(([label, d]) => (
-                <button key={label} type="button" onClick={() => step(d as number)} className="rounded-full border border-white/50 px-4 py-2 text-sm text-white hover:bg-white/10">{label}</button>
-              ))}
+              <button type="button" onClick={() => step(-1)} className="rounded-full border border-white/50 px-4 py-2 text-sm text-white hover:bg-white/10">‹ Anterioara</button>
+              <button type="button" onClick={() => step(1)} className="rounded-full border border-white/50 px-4 py-2 text-sm text-white hover:bg-white/10">Următoarea ›</button>
               <button type="button" onClick={() => setOpen(null)} className="rounded-full bg-white px-4 py-2 text-sm text-ink" autoFocus>Închide</button>
             </div>
-          </div>
+          </figure>
         )}
       </dialog>
     </>

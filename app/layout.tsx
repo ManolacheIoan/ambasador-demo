@@ -8,6 +8,8 @@ const serifLatin = localFont({
   src: [
     { path: "./fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500" },
     { path: "./fonts/cormorant-garamond-latin-600-normal.woff2", weight: "600" },
+    { path: "./fonts/cormorant-garamond-latin-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/cormorant-garamond-latin-600-italic.woff2", weight: "600", style: "italic" },
   ],
   variable: "--font-serif-latin",
   display: "swap",
@@ -18,6 +20,8 @@ const serifExt = localFont({
   src: [
     { path: "./fonts/cormorant-garamond-latin-ext-500-normal.woff2", weight: "500" },
     { path: "./fonts/cormorant-garamond-latin-ext-600-normal.woff2", weight: "600" },
+    { path: "./fonts/cormorant-garamond-latin-ext-500-italic.woff2", weight: "500", style: "italic" },
+    { path: "./fonts/cormorant-garamond-latin-ext-600-italic.woff2", weight: "600", style: "italic" },
   ],
   variable: "--font-serif-ext",
   display: "swap",
@@ -47,7 +51,7 @@ export const metadata: Metadata = {
   description: site.description,
   alternates: { canonical: "./" },
   keywords: ["restaurant Tecuci", "sală nuntă Tecuci", "botez Tecuci", "Ballroom Ambasador", "Restaurant Ambasador", "sală evenimente Tecuci"],
-  openGraph: { type: "website", locale: "ro_RO", siteName: site.name, title, description: site.description, url: "./" },
+  openGraph: { type: "website", locale: "ro_RO", siteName: site.name, title, description: site.description, url: "./", images: [{ url: "img/fatada.jpg", width: 447, height: 447, alt: site.photos.facade.alt }] },
   twitter: { card: "summary", title, description: site.description },
   robots: site.indexable ? { index: true, follow: true } : { index: false, follow: false },
 };
@@ -78,6 +82,7 @@ const jsonLd = {
   },
   sameAs: [site.social.instagram.url],
   hasMap: site.google.directionsUrl,
+  image: `${site.url}/img/fatada.jpg`,
 };
 
 const fonts = [serifLatin, serifExt, sansLatin, sansExt].map((f) => f.variable).join(" ");
