@@ -28,9 +28,9 @@ export function Gallery({ items }: { items: readonly Item[] }) {
               type="button"
               className="block h-full w-full overflow-hidden rounded-sm text-left"
               onClick={(e) => { opener.current = e.currentTarget; setOpen(i); }}
-              aria-label={`Mărește fotografia: ${it.caption}`}
             >
-              <Photo tone={it.tone} caption={it.caption} className={`h-full w-full transition duration-500 hover:scale-[1.03] ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} />
+              <span className="sr-only">Mărește fotografia: </span>
+              <Photo decorative tone={it.tone} caption={it.caption} className={`h-full w-full transition duration-500 hover:scale-[1.03] ${i === 0 ? "aspect-square" : "aspect-[4/3]"}`} />
             </button>
           </li>
         ))}

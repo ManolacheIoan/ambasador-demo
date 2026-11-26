@@ -56,7 +56,7 @@ export default function Home() {
           </a>
           <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex gap-6 text-sm">
-              {nav.map(([h, l]) => <li key={h}><a href={h} className="hover:text-gold-dark">{l}</a></li>)}
+              {nav.map(([h, l]) => <li key={h}><a href={h} className="inline-block py-3 hover:text-gold-dark">{l}</a></li>)}
             </ul>
           </nav>
           <a href={tel} className="rounded-full border border-ink px-4 py-2 text-sm font-medium hover:bg-ink hover:text-white">{site.phone.display}</a>
@@ -181,8 +181,8 @@ export default function Home() {
           <div className="grid gap-10 md:grid-cols-2">
             <address className="not-italic">
               <dl className="space-y-6">
-                <div><dt className="text-xs uppercase tracking-widest text-muted">Adresă</dt><dd className="mt-1 font-serif text-2xl">{site.address.street}, {site.address.city}</dd>
-                  <a className="mt-1 inline-block text-sm text-gold-dark underline" href={site.google.directionsUrl} target="_blank" rel="noopener">Indicații rutiere</a></div>
+                <div><dt className="text-xs uppercase tracking-widest text-muted">Adresă</dt><dd className="mt-1"><span className="block font-serif text-2xl">{site.address.street}, {site.address.city}</span>
+                  <a className="inline-block py-2 text-sm text-gold-dark underline" href={site.google.directionsUrl} target="_blank" rel="noopener">Indicații rutiere</a></dd></div>
                 <div><dt className="text-xs uppercase tracking-widest text-muted">Telefon</dt><dd className="mt-1 font-serif text-2xl"><a href={tel} className="hover:text-gold-dark">{site.phone.display}</a></dd></div>
                 <div><dt className="text-xs uppercase tracking-widest text-muted">Program</dt><dd className="mt-1">{site.hours}</dd></div>
                 <div><dt className="text-xs uppercase tracking-widest text-muted">Urmăriți-ne</dt>
