@@ -9,7 +9,7 @@ export function T({ children }: { children: string }) {
         <span key={i}>
           {p}
           {i < parts.length - 1 && (
-            <span className="whitespace-nowrap rounded-sm border border-dashed border-current/40 px-1.5 font-sans text-[0.8em] font-normal not-italic opacity-80">{TBD}</span>
+            <span className="whitespace-nowrap rounded-sm border border-dashed border-current/40 px-1.5 font-sans text-[0.8em] font-normal not-italic">{TBD}</span>
           )}
         </span>
       ))}
