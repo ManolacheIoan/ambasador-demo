@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   poweredByHeader: false,
+  turbopack: {
+    root: __dirname,
+    rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },
+  },
   ...(basePath ? { basePath } : {}),
 };
 
