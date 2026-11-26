@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="bg-plum-texture pb-28 pt-16 text-sm text-white/75 md:pb-10">
       <div className="mx-auto grid max-w-[76rem] gap-10 px-5 md:grid-cols-[1.3fr_1fr_1fr_1fr] md:px-8">
         <div>
-          <span className="block font-serif text-4xl font-semibold italic text-gold-light">Ambasador</span>
+          <span className="block font-serif text-4xl font-medium italic text-gold-light">Ambasador</span>
           <span className="mt-1 block text-[0.6rem] uppercase tracking-[0.34em]">{site.tagline} · Tecuci</span>
           <p className="mt-5 max-w-xs leading-relaxed">Sală de evenimente cu restaurant și cramă proprie, pentru nunți, botezuri, aniversări și evenimente corporate.</p>
         </div>

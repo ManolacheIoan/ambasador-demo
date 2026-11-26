@@ -8,8 +8,8 @@ import { site } from "@/content/site";
 import "./globals.css";
 
 // Subsetul latin-ext aduce ă, â, î, ș, ț din același font (fără litere „lipite” din alt font).
-const serif = Cormorant_Garamond({ subsets: ["latin", "latin-ext"], weight: ["500", "600"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
-const sans = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap" });
+const serif = Cormorant_Garamond({ subsets: ["latin", "latin-ext"], weight: ["500"], style: ["normal", "italic"], variable: "--font-cormorant", display: "swap" });
+const sans = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter", display: "swap", preload: false });
 
 const title = "Restaurant Ambasador Tecuci — sală de nunți, botezuri și evenimente";
 

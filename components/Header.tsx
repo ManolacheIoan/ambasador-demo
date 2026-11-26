@@ -19,7 +19,7 @@ export function Header() {
     <header className={`sticky top-0 z-40 border-b transition-all duration-500 ${scrolled ? "border-line bg-ivory/92 shadow-[0_10px_30px_-20px_rgba(42,20,25,0.35)] backdrop-blur-md" : "border-transparent bg-ivory"}`}>
       <div className={`mx-auto flex max-w-[76rem] items-center justify-between gap-4 px-5 transition-all duration-500 md:px-8 ${scrolled ? "py-2" : "py-3.5"}`}>
         <a href={asset("/")} className="leading-none">
-          <span className={`block font-serif font-semibold italic text-wine transition-all duration-500 ${scrolled ? "text-[1.65rem]" : "text-[1.95rem]"}`}>Ambasador</span>
+          <span className={`block font-serif font-medium italic text-wine transition-all duration-500 ${scrolled ? "text-[1.65rem]" : "text-[1.95rem]"}`}>Ambasador</span>
           <span className="block text-[0.58rem] uppercase tracking-[0.34em] text-muted">{site.tagline}</span>
         </a>
         <nav aria-label="Principal" className="hidden lg:block">
